@@ -143,6 +143,7 @@ export interface InvoicesApiResponse {
   returnsCount: number;
   pnlRevenue: number;
   invoiceGrossRevenue: number;
+  b2bInvoiceCount: number; // invoices excluding courier / Shopify D2C partners
   outstandingCustomers: OutstandingCustomer[];
 }
 

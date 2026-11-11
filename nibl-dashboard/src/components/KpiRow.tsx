@@ -59,7 +59,7 @@ export default function KpiRow({ sales, invoices }: { sales: SalesApiResponse; i
       <KpiCard
         label="B2B · Direct Sales"
         value={invoices.invoiceGrossRevenue} prefix="PKR "
-        sub={`${invoices.total} invoices · ${pct(invoices.invoiceGrossRevenue)}`}
+        sub={`${invoices.b2bInvoiceCount} invoices · ${pct(invoices.invoiceGrossRevenue)}`}
         accent="var(--b2b)"
       />
     </div>

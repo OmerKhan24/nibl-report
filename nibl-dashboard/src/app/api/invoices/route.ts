@@ -175,6 +175,7 @@ export async function GET(req: NextRequest) {
       returnsCount,
       pnlRevenue,
       invoiceGrossRevenue,
+      b2bInvoiceCount: b2bInvoices.length,
       outstandingCustomers,
     };
 
