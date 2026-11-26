@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
       [dateDomain],
       {
         fields: ['name', 'partner_id', 'amount_total', 'amount_untaxed',
-          'state', 'invoice_date', 'payment_state', 'invoice_origin', 'amount_residual'],
+          'state', 'invoice_date', 'payment_state', 'invoice_origin', 'amount_residual', 'nibl_channel'],
         limit: 5000,
         order: 'invoice_date desc',
       }
@@ -65,13 +65,9 @@ export async function GET(req: NextRequest) {
     const total = invoices.length;
     const totalAmount = invoices.reduce((a, i) => a + i.amount_total, 0);
 
-    // B2B invoice revenue = all invoices except B2C courier/delivery partners
-    // Shopify D2C is tracked separately; their Odoo invoices would double-count
-    function isB2CInvoice(inv: Invoice): boolean {
-      const name = (inv.partner_id ? inv.partner_id[1] : '').toLowerCase();
-      return name.includes('trax') || name.includes('postex') || name.includes('payfast') ||
-             name.includes('pay fast') || name.includes('daily sales') || name.includes('shopify');
-    }
+    // B2B invoice revenue = every invoice except the Web channel, the same split Odoo's own invoice list uses
+    // (the Channel column). Shopify D2C is tracked separately, so the Web invoices would double-count.
+    const isB2CInvoice = (inv: Invoice) => inv.nibl_channel === 'Web';
     const b2bInvoices = invoices.filter(i => !isB2CInvoice(i));
     const invoiceGrossRevenue = b2bInvoices.reduce((a, i) => a + i.amount_untaxed, 0);
 

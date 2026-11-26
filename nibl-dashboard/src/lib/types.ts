@@ -23,6 +23,7 @@ export interface Invoice {
   invoice_date: string;
   payment_state: string;
   invoice_origin: string;
+  nibl_channel?: string | false;
 }
 
 export interface MonthlyData {
